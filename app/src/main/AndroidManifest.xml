@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <application
+        android:name=".TreasureFlowApp"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.TreasureFlow">
+
+        <activity
+            android:name=".screen.LoaderScreen"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
+            android:exported="true"
+            android:screenOrientation="fullSensor"
+            android:theme="@style/Theme.TreasureFlow.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".screen.LobbyScreen"
+            android:configChanges="keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".screen.RunScreen"
+            android:configChanges="keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".screen.RankScreen"
+            android:configChanges="keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".screen.QuestScreen"
+            android:configChanges="keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".screen.GiftScreen"
+            android:configChanges="keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".screen.TuneScreen"
+            android:configChanges="keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".screen.PageScreen"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density"
+            android:screenOrientation="portrait" />
+    </application>
+
+</manifest>

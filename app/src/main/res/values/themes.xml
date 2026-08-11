@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TreasureFlow" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/tf_green_deep</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+        <item name="android:colorBackground">@color/tf_green_deep</item>
+    </style>
+
+    <style name="Theme.TreasureFlow.Splash" parent="Theme.TreasureFlow">
+        <item name="android:windowBackground">@color/tf_green_deep</item>
+    </style>
+</resources>

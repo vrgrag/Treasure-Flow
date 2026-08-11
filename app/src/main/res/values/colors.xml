@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tf_gold">#FFD54A</color>
+    <color name="tf_gold_dark">#C98A10</color>
+    <color name="tf_green">#2E8B57</color>
+    <color name="tf_green_deep">#163A28</color>
+    <color name="tf_berry">#8E2DE2</color>
+    <color name="tf_cream">#FFF6E0</color>
+    <color name="tf_teal">#2EC4B6</color>
+</resources>
