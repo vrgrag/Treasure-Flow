@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="tide_plain_box.xml" />
+        <exclude domain="sharedpref" path="tide_sealed_box.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="tide_plain_box.xml" />
+        <exclude domain="sharedpref" path="tide_sealed_box.xml" />
+    </device-transfer>
+</data-extraction-rules>

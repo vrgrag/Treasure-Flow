@@ -1,71 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
 
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" />
+        </intent>
+    </queries>
+
     <application
-        android:name=".TreasureFlowApp"
-        android:allowBackup="true"
+        android:name=".drift.DriftKernel"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="false"
-        android:theme="@style/Theme.TreasureFlow">
+        android:theme="@style/Theme.TreasureFlow"
+        android:usesCleartextTraffic="false"
+        tools:replace="android:allowBackup,android:fullBackupContent,android:dataExtractionRules">
 
         <activity
-            android:name=".screen.LoaderScreen"
+            android:name=".drift.DriftHubActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
             android:exported="true"
+            android:launchMode="singleTop"
             android:screenOrientation="fullSensor"
-            android:theme="@style/Theme.TreasureFlow.Splash">
+            android:theme="@style/Theme.TreasureFlow.Splash"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter android:autoVerify="false">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="treasureflow.onelink.me"
+                    android:scheme="https" />
+            </intent-filter>
         </activity>
+
+        <activity
+            android:name=".drift.DriftPaneActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|density|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullSensor"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".drift.DriftPingActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|density|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullSensor" />
+
+        <activity
+            android:name=".drift.DriftHushActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|density|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:screenOrientation="fullSensor" />
+
+        <activity
+            android:name=".screen.LoaderScreen"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
+            android:exported="false"
+            android:screenOrientation="fullSensor"
+            android:theme="@style/Theme.TreasureFlow.Splash" />
 
         <activity
             android:name=".screen.LobbyScreen"
             android:configChanges="keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".screen.RunScreen"
             android:configChanges="keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".screen.RankScreen"
             android:configChanges="keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".screen.QuestScreen"
             android:configChanges="keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".screen.GiftScreen"
             android:configChanges="keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".screen.TuneScreen"
             android:configChanges="keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
 
         <activity
             android:name=".screen.PageScreen"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode|density"
+            android:exported="false"
             android:screenOrientation="portrait" />
-    </application>
 
+        <service
+            android:name=".drift.span.DriftChimeService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="drift_tide_notes" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_drift_flame" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/drift_flame_gold" />
+    </application>
 </manifest>
